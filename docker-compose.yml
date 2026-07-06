@@ -1,0 +1,40 @@
+# ============================================
+# PP-Fix Tracking - docker-compose สำหรับ Coolify
+# มี 2 service: frontend (nginx) + pocketbase (backend)
+# ============================================
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: ppfix-frontend
+    restart: unless-stopped
+    networks:
+      - ppfix-net
+    # Coolify จะ proxy ผ่าน port 80 อยู่แล้ว
+    # ถ้า expose สด ๆ ใส่ ports: - "8080:80"
+
+  pocketbase:
+    build:
+      context: ./pocketbase
+      dockerfile: Dockerfile
+    container_name: ppfix-pocketbase
+    restart: unless-stopped
+    environment:
+      PB_ADMIN_EMAIL: ${PB_ADMIN_EMAIL}
+      PB_ADMIN_PASSWORD: ${PB_ADMIN_PASSWORD}
+    volumes:
+      # เก็บ database + uploads ใน volume เดียว (แนะนำให้ Coolify mount persistent storage)
+      - pb_data:/pb/pb_data
+    networks:
+      - ppfix-net
+    # ปิด expose ออกภายนอก - ให้ Coolify เป็นคน proxy เข้ามาเอง
+    # ถ้าจะให้ลูกค้าเรียกตรง ใส่ ports: - "8090:8090"
+
+networks:
+  ppfix-net:
+    driver: bridge
+
+volumes:
+  pb_data:
+    driver: local

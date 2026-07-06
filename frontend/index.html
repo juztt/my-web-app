@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>เช็กสถานะใบรับซ่อม | PP-Fix Tracking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="hero__brand">📱 PP-Fix</div>
+      <h1 class="hero__title">เช็กสถานะใบรับซ่อม</h1>
+      <p class="hero__subtitle">
+        กรอกเลขที่ใบซ่อมและเบอร์โทรศัพท์มือถือของคุณ เพื่อดูความคืบหน้า
+      </p>
+    </header>
+
+    <main>
+      <!-- ฟอร์มค้นหา -->
+      <section class="card form-card" id="formCard">
+        <form id="trackForm" novalidate>
+          <div class="field">
+            <label for="ticket">เลขที่ใบรับซ่อม</label>
+            <input
+              type="text"
+              id="ticket"
+              name="ticket"
+              placeholder="เช่น REP-2026-0001"
+              autocomplete="off"
+              required
+            />
+          </div>
+          <div class="field">
+            <label for="phone">เบอร์โทรศัพท์ที่ใช้รับเครื่อง</label>
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              placeholder="เช่น 0812345678"
+              autocomplete="off"
+              inputmode="tel"
+              required
+            />
+          </div>
+          <button type="submit" class="btn-primary" id="submitBtn">
+            <span class="btn-label">ค้นหา</span>
+            <span class="spinner" hidden></span>
+          </button>
+        </form>
+        <div class="error-box" id="errorBox" hidden></div>
+      </section>
+
+      <!-- ผลลัพธ์ -->
+      <section class="card result-card" id="resultCard" hidden>
+        <div class="result-header">
+          <div>
+            <div class="result-label">เลขที่ใบรับซ่อม</div>
+            <div class="result-ticket" id="rTicket">-</div>
+          </div>
+          <span class="status-badge" id="rStatusBadge">-</span>
+        </div>
+
+        <div class="timeline" id="rTimeline">
+          <!-- timeline steps จะถูก inject ด้วย JS -->
+        </div>
+
+        <div class="info-grid">
+          <div class="info-item">
+            <div class="info-label">ชื่อลูกค้า</div>
+            <div class="info-value" id="rCustomer">-</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">เบอร์โทร</div>
+            <div class="info-value" id="rPhone">-</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">ยี่ห้อ / รุ่น</div>
+            <div class="info-value" id="rDevice">-</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">วันที่รับเครื่อง</div>
+            <div class="info-value" id="rReceived">-</div>
+          </div>
+          <div class="info-item" id="rEstimatedWrap">
+            <div class="info-label">กำหนดซ่อมเสร็จ (โดยประมาณ)</div>
+            <div class="info-value" id="rEstimated">-</div>
+          </div>
+          <div class="info-item" id="rCompletedWrap" hidden>
+            <div class="info-label">วันที่ซ่อมเสร็จ</div>
+            <div class="info-value" id="rCompleted">-</div>
+          </div>
+          <div class="info-item info-item--full">
+            <div class="info-label">อาการเสีย</div>
+            <div class="info-value" id="rIssue">-</div>
+          </div>
+          <div class="info-item info-item--full" id="rNotesWrap" hidden>
+            <div class="info-label">หมายเหตุจากช่าง</div>
+            <div class="info-value" id="rNotes">-</div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-secondary" id="resetBtn">
+          ค้นหาใบซ่อมอื่น
+        </button>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>© <span id="year"></span> PP-Fix Tracking · ระบบติดตามงานซ่อม</p>
+    </footer>
+  </div>
+
+  <!-- PocketBase JS SDK (UMD) -->
+  <script src="https://cdn.jsdelivr.net/npm/pocketbase@0.22.1/dist/pocketbase.umd.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

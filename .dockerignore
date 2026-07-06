@@ -1,0 +1,13 @@
+# ไฟล์ที่ไม่ต้องการให้ Docker build ฝังเข้าไปใน image
+**/node_modules
+**/.git
+**/.gitignore
+**/.env
+**/.env.*
+**/README.md
+**/Dockerfile*
+**/docker-compose*
+**/*.md
+**/*.log
+**/.DS_Store
+**/Thumbs.db
